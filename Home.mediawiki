@@ -1,0 +1,2 @@
+=Welcome to the CCL Wiki=
+This wiki provides usefull Facts and Tricks about the CCL Language.
