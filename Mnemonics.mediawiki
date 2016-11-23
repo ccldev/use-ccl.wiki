@@ -1,0 +1,31 @@
+Mnemonics is CCLs low Level language. It was meant to be fast and easy to execute, and is the result of the CCL compile process.
+
+=Versions=
+{|
+!Version
+!Detail
+|-
+|1
+|[[Mnemonics 1.0]]
+|-
+|2
+|[[Mnemonics 2.0]]
+|}
+
+=Structure=
+In the Mnemonics language, every line has to be a command. A commands starts with an instruction which tells the executer
+what to do, followed by one or no parameter, depending on the instruction.
+
+=Execution=
+CCL Mnemonics are executed in two phases, the creation and execution Phase.
+==Creation Phase==
+The Creation Phase is used to register every [[Mark]] the program can jump to. Marks are created using the [[Mnemonic Instructions#mark|mark]] instruction normally. If a mark was duplicated, this is an error case. Optionally, if a needed jump mark is not found, there can be an error in the Creation Phase. Every command, expect mark (and optionally [[Mnemonic Instructions#goto|goto]]), is ignored in this Phase.
+
+==Execution Phase==
+Here is where the Program is executed. Every single command (expect mark) is executed, and after that a jump is performed. If the line to jump to is not available, the program may Crash, or go to the next line. If the next line is the end of the file, the program ends.
+
+There are two jump rules:
+If the instruction is mark, jump to the line the matching mark instruction (compared to the argument) can be found at. Otherwise, go to the next line.
+
+==End of execution==
+Because of this rules, there are the Exit conditions "reached end of file" and "invalid line" (means empty line or unknown command). There are some other Exit conditions, you can find out more about by looking at the Definition of the [[Mnemonic Instructions#ret|ret]] instruction.
